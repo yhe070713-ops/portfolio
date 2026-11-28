@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김우람 | 혜전대학교 간호학과 포트폴리오</title>
+  <style>
+    :root {
+      --navy: #14365d;
+      --navy-dark: #0d2542;
+      --sky: #3898ec;
+      --sky-light: #e8f4fd;
+      --sky-soft: #f4f9fe;
+      --white: #ffffff;
+      --text-main: #1e293b;
+      --text-sub: #475569;
+      --border: #dbeafe;
+      --shadow: 0 8px 24px rgba(20, 54, 93, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--text-main);
+      background-color: var(--sky-soft);
+      line-height: 1.6;
+    }
+
+    /* 상단 네비게이션 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .logo-badge {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 22px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-sub);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--sky);
+    }
+
+    /* 히어로 배너 */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1d4e89 60%, var(--sky) 100%);
+      color: var(--white);
+      padding: 68px 20px 76px;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+      line-height: 1.3;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: #e0f2fe;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .profile-card {
+      background: var(--white);
+      color: var(--text-main);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(13, 37, 66, 0.22);
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: var(--sky-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-top h2 {
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    .profile-top span {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .info-list strong {
+      color: var(--navy);
+    }
+
+    /* 공통 섹션 */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+    }
+
+    .section-sub {
+      color: var(--sky);
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    /* 자기소개 */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .about-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-box h3 {
+      color: var(--navy);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .about-box p {
+      color: var(--text-sub);
+      font-size: 0.94rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .skill-tags span {
+      background: var(--sky-light);
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* 프로젝트 갤러리 */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--white);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 220px;
+      background: var(--sky-light);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .project-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .project-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .badge-cat {
+      background: var(--sky-light);
+      color: var(--sky);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .badge-type {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .project-body h3 {
+      color: var(--navy);
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+
+    .project-body p {
+      color: var(--text-sub);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .detail-btn {
+      width: 100%;
+      padding: 10px;
+      background: var(--sky-soft);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .detail-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* 프롬프트 & 수정 기록 */
+    .log-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .log-item {
+      background: var(--white);
+      border-left: 5px solid var(--sky);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .log-ver {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .log-date {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+
+    .log-prompt {
+      background: var(--sky-soft);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .log-desc {
+      font-size: 0.91rem;
+      color: var(--text-sub);
+    }
+
+    /* 연락처 & GitHub 배포 안내 */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+    }
+
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card h3 {
+      color: var(--navy);
+      margin-bottom: 14px;
+      font-size: 1.15rem;
+    }
+
+    .contact-item {
+      margin-bottom: 14px;
+      font-size: 0.94rem;
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    .contact-item strong {
+      color: var(--navy);
+    }
+
+    .github-box {
+      margin-top: 18px;
+      background: var(--sky-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+
+    .github-box code {
+      display: block;
+      margin-top: 6px;
+      background: var(--white);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-family: monospace;
+      color: #0369a1;
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--sky);
+    }
+
+    .submit-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #0369a1;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      max-width: 680px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 28px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-top h3 {
+      color: var(--navy);
+      font-size: 1.3rem;
+    }
+
+    .close-btn {
+      background: var(--sky-light);
+      color: var(--navy);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body p {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .modal-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+
+    .modal-table th,
+    .modal-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .modal-table th {
+      background: var(--sky-light);
+      color: var(--navy);
+    }
+
+    footer {
+      background: var(--navy-dark);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner,
+      .about-grid,
+      .gallery-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        gap: 14px;
+        font-size: 0.86rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 메뉴 -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="logo">
+        <span class="logo-badge">혜전대학교</span>
+        <span>간호학과 김우람</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">자기소개</a></li>
+          <li><a href="#projects">과제 갤러리</a></li>
+          <li><a href="#history">제작 기록</a></li>
+          <li><a href="#contact">연락처</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 메인 히어로 -->
+  <div class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-tag">혜전대학교 간호학과 · 12주차 실습 포트폴리오</span>
+        <h1>꼼꼼함과 실행력으로<br />기록하는 예비 간호사 김우람</h1>
+        <p>
+          안녕하세요. 혜전대학교 간호학과 2699027 김우람입니다.
+          이번 학기 전공 수업과 과제에서 직접 제작하고 정리한
+          의학용어·해부생리 학습 자료, 손위생 아이콘, 자기성찰 문서와 명함 디자인을 담았습니다.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary">내 과제 결과물 보기</a>
+          <a href="#history" class="btn btn-outline">프롬프트·수정 기록</a>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-top">
+          <div class="avatar">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="14" r="7" fill="#14365d"/>
+              <path d="M8 34C8 27.9 13.4 23 20 23C26.6 23 32 27.9 32 34" fill="#3898ec"/>
+              <path d="M18 27H22M20 25V29" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2>김우람 (Kim Woo-ram)</h2>
+            <span>혜전대학교 간호학과 (4년제)</span>
+          </div>
+        </div>
+        <ul class="info-list">
+          <li><span>학번</span><strong>2699027</strong></li>
+          <li><span>소속</span><strong>혜전대학교 간호학과</strong></li>
+          <li><span>주요 학습</span><strong>의학용어 · 해부생리학 · 대인관계</strong></li>
+          <li><span>배포 주소</span><strong>wooram2699027.github.io</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. 자기소개 -->
+  <section id="about">
+    <div class="section-head">
+      <div class="section-sub">ABOUT ME</div>
+      <h2 class="section-title">자기소개 및 학습 스타일</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-box">
+        <h3>01. 핵심 정리 중심 학습</h3>
+        <p>
+          방대한 전공 내용을 무작정 길게 읽기보다 핵심 용어와 구조,
+          가나다순·항목별 정리로 빠르게 복습할 수 있게 요약하고 분류하는 것을 선호합니다.
+        </p>
+      </div>
+      <div class="about-box">
+        <h3>02. 디테일과 시각화 감각</h3>
+        <p>
+          명함의 연초록·베이지 색감이나 손위생 안내 아이콘의 직관적인 구성처럼,
+          불필요한 요소를 덜어내고 한눈에 들어오는 깔끔한 결과물을 만드는 데 집중합니다.
+        </p>
+      </div>
+      <div class="about-box">
+        <h3>03. 활용 도구 및 역량</h3>
+        <p>수업 과제와 자료 정리에 주로 사용하는 도구와 역량입니다.</p>
+        <div class="skill-tags">
+          <span>의학용어 어원·뜻 정리</span>
+          <span>해부생리학(척주 등)</span>
+          <span>자기성찰 문서 작성</span>
+          <span>명함·아이콘 디자인</span>
+          <span>HTML / GitHub Pages</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 프로젝트 갤러리 (직접 수행한 과제 4종) -->
+  <section id="projects">
+    <div class="section-head">
+      <div class="section-sub">PORTFOLIO GALLERY</div>
+      <h2 class="section-title">내가 직접 진행한 학기 과제</h2>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">전체 보기 (4)</button>
+      <button class="filter-btn" data-filter="doc">의학용어·해부생리</button>
+      <button class="filter-btn" data-filter="poster">손위생 아이콘</button>
+      <button class="filter-btn" data-filter="reflection">자기성찰 문서</button>
+      <button class="filter-btn" data-filter="design">명함 디자인</button>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- 과제 1: 의학용어 & 해부생리학 정리 -->
+      <article class="project-card" data-category="doc">
+        <div class="project-thumb">
+          <svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="220" fill="#e0f2fe"/>
+            <rect x="34" y="20" width="412" height="180" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+            <rect x="34" y="20" width="412" height="32" rx="12" fill="#14365d"/>
+            <text x="52" y="41" fill="#ffffff" font-size="12" font-weight="bold" font-family="sans-serif">의학용어(가나다순·핵심 요약) &amp; 해부생리학(척주) 노트</text>
+            <rect x="52" y="64" width="215" height="122" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+            <text x="66" y="84" fill="#14365d" font-size="11.5" font-weight="bold" font-family="sans-serif">용어 · 뜻(가나다순) · 핵심 어원</text>
+            <line x1="66" y1="92" x2="252" y2="92" stroke="#cbd5e1"/>
+            <text x="66" y="110" fill="#1e293b" font-size="10.5" font-family="sans-serif">• 고혈압 : 혈압 상승 | hyper- + tension</text>
+            <text x="66" y="128" fill="#1e293b" font-size="10.5" font-family="sans-serif">• 무균법 : 균 없음 | a- + sepsis</text>
+            <text x="66" y="146" fill="#1e293b" font-size="10.5" font-family="sans-serif">• 빈혈 : 적혈구·Hb 감소 | an- + -emia</text>
+            <text x="66" y="164" fill="#1e293b" font-size="10.5" font-family="sans-serif">• 척주 : 척추뼈 기둥 | vertebral column</text>
+            <rect x="280" y="64" width="148" height="122" rx="8" fill="#14365d"/>
+            <text x="354" y="85" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="bold" font-family="sans-serif">척주 구조 체크</text>
+            <rect x="334" y="96" width="40" height="14" rx="4" fill="#38bdf8"/>
+            <text x="354" y="107" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="bold">경추 (7)</text>
+            <rect x="330" y="114" width="48" height="18" rx="4" fill="#60a5fa"/>
+            <text x="354" y="127" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="bold">흉추 (12)</text>
+            <rect x="328" y="136" width="52" height="16" rx="4" fill="#93c5fd"/>
+            <text x="354" y="147" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="bold">요추 (5)</text>
+            <polygon points="334,156 374,156 354,178" fill="#dbeafe"/>
+            <text x="354" y="168" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="bold">천골·미골</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div>
+            <div class="project-meta">
+              <span class="badge-cat">전공 학습 노트</span>
+              <span class="badge-type">의학용어 · 해부생리학</span>
+            </div>
+            <h3>의학용어 핵심 요약(가나다순) 및 해부생리학 정리</h3>
+            <p>
+              의학용어의 뜻과 어원을 시험 대비용으로 짧고 명확하게 정리하고,
+              해부생리학 학습지(척주 구조 등) 포인트를 짚어 정리한 과제입니다.
+            </p>
+          </div>
+          <button class="detail-btn" onclick="openModal(0)">과제 상세보기</button>
+        </div>
+      </article>
+
+      <!-- 과제 2: 손위생 인포그래픽 아이콘 -->
+      <article class="project-card" data-category="poster">
+        <div class="project-thumb">
+          <svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="220" fill="#ecfeff"/>
+            <rect x="36" y="20" width="408" height="180" rx="14" fill="#ffffff" stroke="#a5f3fc" stroke-width="2"/>
+            <text x="240" y="46" text-anchor="middle" fill="#0e7490" font-size="13" font-weight="bold" font-family="sans-serif">손위생 단계 아이콘 (텍스트·설명 제거 깔끔 버전)</text>
+            <!-- 아이콘 1: 손바닥 -->
+            <circle cx="110" cy="122" r="42" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <path d="M98 134V106M106 134V101M114 134V103M122 134V109M98 134C98 142 122 142 122 134" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <circle cx="130" cy="100" r="3" fill="#38bdf8"/>
+            <circle cx="90" cy="112" r="2.5" fill="#38bdf8"/>
+            <!-- 아이콘 2: 비누 거품 -->
+            <circle cx="240" cy="122" r="42" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <circle cx="230" cy="116" r="11" fill="#ffffff" stroke="#22c55e" stroke-width="2"/>
+            <circle cx="252" cy="124" r="9" fill="#ffffff" stroke="#22c55e" stroke-width="2"/>
+            <circle cx="240" cy="134" r="7" fill="#ffffff" stroke="#22c55e" stroke-width="2"/>
+            <!-- 아이콘 3: 물방울 세정 -->
+            <circle cx="370" cy="122" r="42" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <path d="M370 94C370 94 354 116 354 128C354 137 361 144 370 144C379 144 386 137 386 128C386 116 370 94 370 94Z" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div>
+            <div class="project-meta">
+              <span class="badge-cat">감염관리·실습</span>
+              <span class="badge-type">아이콘 그래픽</span>
+            </div>
+            <h3>손위생 인포그래픽 아이콘 세트</h3>
+            <p>
+              불필요한 영문이나 장황한 설명 글자를 빼고 시각 아이콘 중심으로
+              깔끔하게 구성한 손위생 교육 그래픽 결과물입니다.
+            </p>
+          </div>
+          <button class="detail-btn" onclick="openModal(1)">과제 상세보기</button>
+        </div>
+      </article>
+
+      <!-- 과제 3: 자기성찰 문서 -->
+      <article class="project-card" data-category="reflection">
+        <div class="project-thumb">
+          <svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="220" fill="#f1f5f9"/>
+            <rect x="54" y="18" width="372" height="184" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <rect x="54" y="18" width="372" height="30" rx="10" fill="#1e3a8a"/>
+            <text x="240" y="38" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold" font-family="sans-serif">자기성찰 기록 문서 (표 칸 정렬·문장 다듬기)</text>
+            <!-- 표 구조 -->
+            <line x1="74" y1="64" x2="406" y2="64" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="74" y1="104" x2="406" y2="104" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="74" y1="144" x2="406" y2="144" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="74" y1="184" x2="406" y2="184" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="74" y1="64" x2="74" y2="184" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="174" y1="64" x2="174" y2="184" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="406" y1="64" x2="406" y2="184" stroke="#94a3b8" stroke-width="1.5"/>
+            <rect x="75" y="65" width="98" height="38" fill="#eff6ff"/>
+            <text x="124" y="88" text-anchor="middle" fill="#14365d" font-size="10.5" font-weight="bold">성찰 항목</text>
+            <rect x="175" y="65" width="230" height="38" fill="#eff6ff"/>
+            <text x="290" y="88" text-anchor="middle" fill="#14365d" font-size="10.5" font-weight="bold">작성 내용</text>
+            <text x="124" y="128" text-anchor="middle" fill="#334155" font-size="10">학업·생활 태도</text>
+            <text x="186" y="128" fill="#334155" font-size="10">계획 세우고 끝까지 완수하려는 끈기</text>
+            <text x="124" y="168" text-anchor="middle" fill="#334155" font-size="10">향후 개선점</text>
+            <text x="186" y="168" fill="#334155" font-size="10">과도한 고민 줄이고 핵심 위주 정리</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div>
+            <div class="project-meta">
+              <span class="badge-cat">인성·대인관계</span>
+              <span class="badge-type">자기성찰 문서</span>
+            </div>
+            <h3>자기성찰 기록 및 서식 정렬 과제</h3>
+            <p>
+              자신의 성향과 대학 생활·학습 과정을 돌아보며 작성한 자기성찰 글로,
+              문장 부호를 정돈하고 표 칸 규격에 맞춰 깔끔하게 구성한 과제입니다.
+            </p>
+          </div>
+          <button class="detail-btn" onclick="openModal(2)">과제 상세보기</button>
+        </div>
+      </article>
+
+      <!-- 과제 4: 명함 디자인 -->
+      <article class="project-card" data-category="design">
+        <div class="project-thumb">
+          <svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="220" fill="#f5f3ef"/>
+            <!-- 연초록 + 베이지 톤 명함 -->
+            <rect x="80" y="34" width="320" height="152" rx="14" fill="#f7f3eb" stroke="#a7c4b5" stroke-width="2.5"/>
+            <rect x="80" y="34" width="96" height="152" rx="14" fill="#dcebe2"/>
+            <circle cx="128" cy="96" r="24" fill="#8fb9a8"/>
+            <text x="128" y="101" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">WR</text>
+            <text x="128" y="138" text-anchor="middle" fill="#355e4b" font-size="10" font-weight="bold">NURSE</text>
+            <text x="196" y="76" fill="#2d4739" font-size="17" font-weight="bold" font-family="sans-serif">김 우 람</text>
+            <text x="196" y="98" fill="#5c7266" font-size="11" font-family="sans-serif">혜전대학교 간호학과 · 2699027</text>
+            <line x1="196" y1="112" x2="374" y2="112" stroke="#cbd5c0" stroke-width="1.2"/>
+            <text x="196" y="134" fill="#3f5449" font-size="10.5" font-family="sans-serif">E-mail : wooram2699027@hyejeon.ac.kr</text>
+            <text x="196" y="154" fill="#3f5449" font-size="10.5" font-family="sans-serif">Theme : Soft Green &amp; Warm Beige</text>
+          </svg>
+        </div>
+        <div class="project-body">
+          <div>
+            <div class="project-meta">
+              <span class="badge-cat">실습·디자인</span>
+              <span class="badge-type">명함 시안</span>
+            </div>
+            <h3>연초록·베이지 톤 학생 명함 디자인</h3>
+            <p>
+              부드러운 연초록과 베이지 색 조합을 적용해 차분하고 단정한 인상을
+              살려 제작한 간호학과 학생 명함 시안입니다.
+            </p>
+          </div>
+          <button class="detail-btn" onclick="openModal(3)">과제 상세보기</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. 프롬프트 및 수정 기록 (2회 이상 필수 조건 충족) -->
+  <section id="history">
+    <div class="section-head">
+      <div class="section-sub">PROMPT &amp; REVISION LOG</div>
+      <h2 class="section-title">사용한 프롬프트 및 수정 기록</h2>
+    </div>
+
+    <div class="log-list">
+      <div class="log-item">
+        <div class="log-head">
+          <span class="log-ver">1차 초안 제작 (v1.0)</span>
+          <span class="log-date">2026. 11. 28.</span>
+        </div>
+        <div class="log-prompt">
+          프롬프트: "혜전대학교 간호학과 2699027 김우람의 원페이지 포트폴리오 사이트를 만들어줘. 자기소개, 이번 학기 만든 결과물, 연락처, 프롬프트와 수정 기록을 조건에 맞춰 넣어줘."
+        </div>
+        <p class="log-desc">
+          수정 내용: 과제 제출 조건(자기소개, 결과물 포함, GitHub Pages 배포 안내, 프롬프트·수정 기록 2회 이상)에 맞춰 원페이지 구조와 스타일을 구성했습니다.
+        </p>
+      </div>
+
+      <div class="log-item">
+        <div class="log-head">
+          <span class="log-ver">2차 수정 (v2.0) — 실제 진행 과제 항목 반영</span>
+          <span class="log-date">2026. 11. 28.</span>
+        </div>
+        <div class="log-prompt">
+          프롬프트: "내가 직접 했던 과제들로 수정해줘. 의학용어·해부생리학 정리, 손위생 아이콘, 자기성찰 문서, 연초록·베이지 명함 과제처럼 실제 내 작업 기준으로 바꿔줘."
+        </div>
+        <p class="log-desc">
+          수정 내용: 갤러리 카드와 상세보기 모달 내용을 실제 수행한 학습·제작 과제(의학용어·해부생리학 노트, 손위생 아이콘, 자기성찰 문서, 연초록·베이지 명함)로 전면 교체했습니다.
+        </p>
+      </div>
+
+      <div class="log-item">
+        <div class="log-head">
+          <span class="log-ver">3차 수정 (v3.0) — 단일 파일 정리 및 제출 준비</span>
+          <span class="log-date">2026. 11. 28.</span>
+        </div>
+        <div class="log-prompt">
+          프롬프트: "GitHub Pages에 바로 올릴 수 있도록 index.html 단일 파일로 정리하고, 과제 제출 및 15주차 발표에 바로 쓰기 좋게 완성해줘."
+        </div>
+        <p class="log-desc">
+          수정 내용: 필터 버튼과 상세 모달 동작을 점검하고 별도 외부 리소스 없이 단독으로 실행되는 `index.html` 파일 형태로 정리했습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 연락처 및 GitHub 배포 안내 -->
+  <section id="contact">
+    <div class="section-head">
+      <div class="section-sub">CONTACT &amp; DEPLOY</div>
+      <h2 class="section-title">연락처 및 배포 정보</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>학생 정보 및 연락처</h3>
+        <div class="contact-item">
+          <span>소속 / 학번</span>
+          <strong>혜전대학교 간호학과 · 2699027 김우람</strong>
+        </div>
+        <div class="contact-item">
+          <span>이메일</span>
+          <strong>wooram2699027@hyejeon.ac.kr</strong>
+        </div>
+        <div class="contact-item">
+          <span>실습 과제</span>
+          <strong>12주차 포트폴리오 웹사이트 제작</strong>
+        </div>
+
+        <div class="github-box">
+          <strong>GitHub Pages 배포 URL 예시</strong>
+          <code>https://wooram2699027.github.io/</code>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <h3>피드백 및 문의 남기기</h3>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="senderName">보내는 분</label>
+            <input type="text" id="senderName" placeholder="성함을 입력하세요" required />
+          </div>
+          <div class="form-group">
+            <label for="senderEmail">이메일 주소</label>
+            <input type="email" id="senderEmail" placeholder="example@hyejeon.ac.kr" required />
+          </div>
+          <div class="form-group">
+            <label for="senderMsg">메시지 내용</label>
+            <textarea id="senderMsg" rows="3" placeholder="포트폴리오에 대한 의견이나 피드백을 남겨주세요." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="background:#14365d; color:#fff; width:100%;">
+            메시지 전송하기
+          </button>
+          <p class="submit-msg" id="submitMsg">메시지가 접수되었습니다.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 김우람 (혜전대학교 간호학과 2699027). All rights reserved.</p>
+  </footer>
+
+  <!-- 상세보기 모달 -->
+  <div class="modal-backdrop" id="projectModal" onclick="closeModalOnBg(event)">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="modalTitle">과제 제목</h3>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".project-card");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const target = btn.dataset.filter;
+        cards.forEach((card) => {
+          if (target === "all" || card.dataset.category === target) {
+            card.style.display = "flex";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+
+    const projectDetails = [
+      {
+        title: "의학용어 핵심 요약(가나다순) 및 해부생리학 정리",
+        html: `
+          <p><strong>학습 포인트:</strong> 의학용어 풀이를 가나다순으로 배열하고 뜻과 어원을 최대한 간결하게 압축해 시험 직전 복습 효율을 높였습니다. 해부생리학 학습에서는 척주(경추·흉추·요추·천골·미골) 등 구조 위치를 정확히 구분하는 데 중점을 두었습니다.</p>
+          <table class="modal-table">
+            <thead>
+              <tr><th>구분</th><th>정리 방식</th><th>핵심 내용</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>의학용어</td><td>가나다순 정렬 · 초단축 요약</td><td>뜻과 접두사·어근·접미사 핵심 키워드 중심 정리</td></tr>
+              <tr><td>해부생리학</td><td>구조 위치·명칭 대조</td><td>척주 분절 구조 및 도면 위치 확인</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        title: "손위생 인포그래픽 아이콘 세트",
+        html: `
+          <p><strong>제작 포인트:</strong> 불필요한 텍스트나 장황한 설명 문구를 모두 배제하고 손 씻기 동작과 청결 이미지가 직관적으로 보이도록 구성했습니다.</p>
+          <table class="modal-table">
+            <thead>
+              <tr><th>항목</th><th>적용 기준</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>텍스트 구성</td><td>설명 문구·불필요한 영문 표기 제외</td></tr>
+              <tr><td>시각 표현</td><td>단계별 동작이 한눈에 파악되는 심플 아이콘</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        title: "자기성찰 기록 및 서식 정렬 과제",
+        html: `
+          <p><strong>제작 포인트:</strong> 자기성찰 문항에 맞춰 성찰 내용을 작성하고, 불필요한 쉼표·문장 부호를 정리한 뒤 문서 표의 칸 크기와 줄 간격을 맞춰 가독성을 높였습니다.</p>
+          <table class="modal-table">
+            <thead>
+              <tr><th>항목</th><th>정돈 내용</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>문장 다듬기</td><td>중복·과잉 쉼표 제거 및 자연스러운 문장 연결</td></tr>
+              <tr><td>서식 맞춤</td><td>표 칸 너비·높이 정렬 및 출력/제출 규격 유지</td></tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        title: "연초록·베이지 톤 학생 명함 디자인",
+        html: `
+          <p><strong>제작 포인트:</strong> 과한 원색 대신 연초록과 베이지 컬러 조합을 사용해 차분하고 깔끔한 느낌의 학생 명함 시안을 구성했습니다.</p>
+          <table class="modal-table">
+            <thead>
+              <tr><th>디자인 요소</th><th>선택 방향</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>컬러 팔레트</td><td>연초록 + 베이지 톤 조화</td></tr>
+              <tr><td>정보 배치</td><td>이름, 학번(2699027), 소속(혜전대학교 간호학과), 연락처</td></tr>
+            </tbody>
+          </table>
+        `
+      }
+    ];
+
+    function openModal(index) {
+      const modal = document.getElementById("projectModal");
+      document.getElementById("modalTitle").textContent = projectDetails[index].title;
+      document.getElementById("modalContent").innerHTML = projectDetails[index].html;
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("projectModal").classList.remove("open");
+    }
+
+    function closeModalOnBg(e) {
+      if (e.target.id === "projectModal") {
+        closeModal();
+      }
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("submitMsg").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
